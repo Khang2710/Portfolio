@@ -1,5 +1,10 @@
-import { Github, Linkedin, ExternalLink, Mail, Menu, X, GraduationCap, Heart, Download } from 'lucide-react';
+import { Github, Linkedin, ExternalLink, Mail, Menu, X, GraduationCap, Heart, Download, Briefcase, Code, Cloud, Search, ClipboardList } from 'lucide-react';
 import { useState } from 'react';
+import { Button } from './components/ui/button';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from './components/ui/card';
+import { Badge } from './components/ui/badge';
+import { Avatar, AvatarImage, AvatarFallback } from './components/ui/avatar';
+import { projects } from './data/projects';
 
 export default function App() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -13,77 +18,51 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#121212] text-white font-['Inter']">
+    <div className="min-h-screen bg-[#121212] text-white font-['Inter'] dark">
       {/* Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-[#121212]/80 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-xl font-bold font-['JetBrains_Mono']">Portfolio</h1>
+            <h1 className="text-xl font-bold font-['JetBrains_Mono'] tracking-tight">
+              KHANG<span className="text-cyan-400">.DEV</span>
+            </h1>
 
             {/* Desktop Menu */}
             <div className="hidden md:flex gap-8">
-              <button
-                onClick={() => scrollToSection('about')}
-                className="text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                About Me
-              </button>
-              <button
-                onClick={() => scrollToSection('projects')}
-                className="text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Projects
-              </button>
-              <button
-                onClick={() => scrollToSection('experience')}
-                className="text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Experience
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Contact Me
-              </button>
+              {['about', 'projects', 'experience', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className="text-sm font-medium text-gray-400 hover:text-cyan-400 transition-colors uppercase tracking-widest"
+                >
+                  {item}
+                </button>
+              ))}
             </div>
 
             {/* Mobile Menu Button */}
-            <button
-              className="md:hidden"
+            <Button
+              variant="ghost"
+              size="icon"
+              className="md:hidden text-white"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
+            </Button>
           </div>
 
           {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <div className="md:hidden mt-4 pb-4 flex flex-col gap-4">
-              <button
-                onClick={() => scrollToSection('about')}
-                className="text-left text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                About Me
-              </button>
-              <button
-                onClick={() => scrollToSection('projects')}
-                className="text-left text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Projects
-              </button>
-              <button
-                onClick={() => scrollToSection('experience')}
-                className="text-left text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Experience
-              </button>
-              <button
-                onClick={() => scrollToSection('contact')}
-                className="text-left text-gray-300 hover:text-[#00F5FF] transition-colors"
-              >
-                Contact Me
-              </button>
+            <div className="md:hidden mt-4 pb-4 flex flex-col gap-4 animate-in fade-in slide-in-from-top-4 duration-300">
+              {['about', 'projects', 'experience', 'contact'].map((item) => (
+                <button
+                  key={item}
+                  onClick={() => scrollToSection(item)}
+                  className="text-left text-gray-300 hover:text-cyan-400 transition-colors py-2 uppercase tracking-widest text-sm"
+                >
+                  {item}
+                </button>
+              ))}
             </div>
           )}
         </div>
@@ -91,182 +70,100 @@ export default function App() {
 
       {/* Hero Section */}
       <section className="min-h-screen flex items-center justify-center px-6 pt-20 relative overflow-hidden">
-        {/* Animated Background Elements */}
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute w-96 h-96 bg-[#00F5FF] opacity-10 rounded-full blur-[120px] -top-20 -right-20 animate-pulse"></div>
-          <div className="absolute w-96 h-96 bg-[#00F5FF] opacity-10 rounded-full blur-[120px] -bottom-20 -left-20 animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute w-[500px] h-[500px] bg-cyan-500 opacity-[0.05] rounded-full blur-[120px] -top-40 -right-20 animate-pulse"></div>
+          <div className="absolute w-[500px] h-[500px] bg-blue-600 opacity-[0.05] rounded-full blur-[120px] -bottom-40 -left-20 animate-pulse" style={{ animationDelay: '2s' }}></div>
         </div>
 
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">
-            Welcome to my portfolio!!
+          <Badge variant="outline" className="mb-6 border-cyan-400/30 text-cyan-400 px-4 py-1 rounded-full bg-cyan-400/5 backdrop-blur-sm">
+            Available for new opportunities
+          </Badge>
+          <h2 className="text-5xl md:text-8xl font-bold mb-6 tracking-tighter">
+            Welcome <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500">My Portfolio</span>
           </h2>
-          <p className="text-xl md:text-2xl text-gray-400 mb-8">
-            Manh Khang Ho
+          <p className="text-xl md:text-2xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            I'm Khang, a sophomore majoring in Computer Science At Bunker Hill Community College, and gonna transfer to WentWorth Insititution.
           </p>
-          <button
-            onClick={() => scrollToSection('about')}
-            className="text-[#00F5FF] hover:underline"
-          >
-            Learn more ↓
-          </button>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Button
+              size="lg"
+              className="bg-cyan-500 hover:bg-cyan-600 text-[#121212] font-bold rounded-full px-8 h-12"
+              onClick={() => scrollToSection('projects')}
+            >
+              View My Work
+            </Button>
+            <Button
+              variant="outline"
+              size="lg"
+              className="border-white/10 hover:bg-white/5 rounded-full px-8 h-12"
+              onClick={() => scrollToSection('contact')}
+            >
+              Get in Touch
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* About Me Section */}
-      <section id="about" className="px-6 py-24 max-w-7xl mx-auto scroll-mt-20">
-        <h2 className="text-4xl font-bold mb-12">About Me</h2>
-
-        <div className="flex flex-col gap-12">
-          {/* Top Row: Image and Description */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-            {/* Profile Image */}
-            <div className="relative mx-auto md:mx-0 w-full rounded-2xl overflow-hidden border-2 border-[#00F5FF]/20 shadow-[0_0_30px_rgba(0,245,255,0.1)] group">
-              <img
-                src="/images/IMG_0371.png"
-                alt="Manh Khang Ho"
-                className="w-full h-full object-cover transition-all duration-700"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#121212]/60 to-transparent"></div>
-            </div>
-
-            {/* About Text */}
-            <div className="flex flex-col justify-center">
-              <div className="relative">
-                <div className="absolute -left-4 top-0 bottom-0 w-1 bg-[#00F5FF] rounded-full hidden md:block"></div>
-                <p className="text-xl md:text-2xl text-gray-300 leading-relaxed font-bold md:pl-6 italic">
-                  "I'm extremely passionate about everything computer science, from full-stack web
-                  development to computer vision and new fields like AI/Machine Learning. I'm excited
-                  to learn more and build my career in the world of tech!"
-                </p>
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Row: Info Cards and Resume */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-[#00F5FF]/30 transition-all hover:bg-white/[0.08] group">
-              <div className="p-3 bg-[#00F5FF]/10 rounded-xl group-hover:bg-[#00F5FF]/20 transition-colors">
-                <GraduationCap className="w-6 h-6 text-[#00F5FF]" />
-              </div>
-              <div>
-                <h4 className="font-bold text-white mb-1">Education</h4>
-                <p className="text-sm text-gray-400 leading-snug">Computer Science @ Bunker Hill Community College</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-[#00F5FF]/30 transition-all hover:bg-white/[0.08] group">
-              <div className="p-3 bg-[#00F5FF]/10 rounded-xl group-hover:bg-[#00F5FF]/20 transition-colors">
-                <Heart className="w-6 h-6 text-[#00F5FF]" />
-              </div>
-              <div>
-                <h4 className="font-bold text-white mb-1">Interests</h4>
-                <p className="text-sm text-gray-400 leading-snug">AI Research, Web Dev, Photography, Video Games</p>
-              </div>
-            </div>
-
-            <div className="flex items-center">
-              <a
-                href="/documents/Resume.pdf"
-                download="ManhKhangHo_Resume.pdf"
-                className="w-full h-full flex items-center justify-center gap-3 px-8 py-5 bg-[#00F5FF] text-[#121212] rounded-2xl font-bold hover:bg-[#00d9e8] transition-all transform hover:-translate-y-1 active:scale-95 shadow-[0_10px_20px_rgba(0,245,255,0.1)]"
-              >
-                <Download className="w-6 h-6" />
-                <span className="text-lg">Download Resume</span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projects" className="px-6 py-24 max-w-7xl mx-auto scroll-mt-20">
-        <h2 className="text-4xl font-bold mb-12">Projects</h2>
-
-        <div className="bg-white/5 rounded-lg border border-white/10 overflow-hidden">
-          <div className="grid md:grid-cols-2 gap-6 p-6">
-            <div className="relative rounded-lg overflow-hidden">
-              <img
-                src="https://images.unsplash.com/photo-1709547228697-fa1f424a3f39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmdW5ueSUyMGNhdCUyMGNvbXB1dGVyJTIwY29kaW5nfGVufDF8fHx8MTc3NTQ4NTc0NXww&ixlib=rb-4.1.0&q=80&w=1080&utm_source=figma&utm_medium=referral"
-                alt="Meme Cat (Mcat) Project"
-                className="w-full h-64 object-cover"
-              />
-              <div className="absolute top-4 right-4 px-3 py-1 bg-yellow-500 text-black text-xs font-bold rounded">
-                🏆 SharkHack 2025 Winner
-              </div>
-            </div>
-
-            <div className="flex flex-col justify-center">
-              <h3 className="text-2xl font-bold mb-3">Meme Cat (Mcat)</h3>
-              <p className="text-gray-300 mb-4">
-                An AI-powered meme generator using advanced language models to create
-                hilarious, context-aware cat memes.
-              </p>
-
-              <div className="flex flex-wrap gap-2 mb-8 font-mono text-xs">
-                {["HTML", "CSS", "JavaScript", "Google Gemini API"].map((tech) => (
-                  <span key={tech} className="px-3 py-1 bg-[#00F5FF]/5 border border-[#00F5FF]/20 text-[#00F5FF] rounded-md">
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href="https://www.furrealfunny.co/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 bg-[#00F5FF] text-[#121212] rounded font-semibold hover:bg-[#00d9e8] transition-colors w-fit"
-              >
-                Try it Live
-                <ExternalLink className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
+      <section id="about" className="px-6 py-32 relative overflow-hidden scroll-mt-20">
+        {/* Background Effect for About Me */}
+        <div className="absolute top-0 left-0 w-full h-full pointer-events-none">
+          <div className="absolute top-1/4 -left-20 w-96 h-96 bg-cyan-500/10 rounded-full blur-[100px]"></div>
+          <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px]"></div>
         </div>
 
-        <div className="group bg-white/5 rounded-2xl border border-white/10 overflow-hidden hover:border-[#00F5FF]/30 transition-all duration-500">
-          <div className="grid md:grid-cols-2 gap-8 p-8">
-            {/* Ảnh bên trái */}
-            <div className="relative rounded-xl overflow-hidden aspect-video shadow-2xl bg-[#1a1a1a]">
-              <img
-                src="/images/TransitBoston.png"
-                alt="TransitShark Project"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-              />
-              {/* Overlay báo hiệu đang phát triển nếu dự án chưa xong */}
-              <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="flex flex-col md:flex-row gap-16 items-center">
+            <div className="w-full md:w-1/2">
+              <div className="relative group">
+                <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400 to-blue-500 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                <div className="relative bg-[#1a1a1a] rounded-2xl overflow-hidden border border-white/10 aspect-square md:aspect-auto md:h-[500px]">
+                  <img
+                    src="/images/IMG_0371.png"
+                    alt="Khang"
+                    className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                  />
+                </div>
+              </div>
             </div>
 
-            {/* Nội dung bên phải */}
-            <div className="flex flex-col justify-center">
-              <div className="flex items-center gap-3 mb-4">
-                <h3 className="text-3xl font-bold text-white">Transit Boston</h3>
-                <span className="px-2 py-0.5 bg-white/10 text-gray-400 text-[10px] font-bold rounded border border-white/20 uppercase tracking-widest">
-                  In Progress
-                </span>
-              </div>
-
-              <p className="text-gray-400 mb-6 leading-relaxed">
-                A smart urban mobility tool focusing on public transit optimization.
-                Providing real-time tracking and route suggestions to improve daily commuting
-                efficiency in busy city environments.
+            <div className="w-full md:w-1/2 flex flex-col justify-center">
+              <h2 className="text-4xl font-bold mb-8 tracking-tight">About Me</h2>
+              <p className="text-xl text-gray-300 mb-8 leading-relaxed font-light">
+                I'm extremely passionate about everything computer science, from full-stack web development to computer vision and new fields like AI/Machine Learning. I'm excited to learn more and build my career in the world of tech!
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-8 font-mono text-xs">
-                {["React", "Node.js", "Maps API", "Tailwind", "Spring Boot"].map((tech) => (
-                  <span key={tech} className="px-3 py-1 bg-[#00F5FF]/5 border border-[#00F5FF]/20 text-[#00F5FF] rounded-md">
-                    {tech}
-                  </span>
-                ))}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-10">
+                <div className="flex items-start gap-4 p-5 bg-white/5 rounded-xl border border-white/10 backdrop-blur-sm">
+                  <div className="p-3 bg-cyan-400/10 rounded-lg">
+                    <GraduationCap className="w-6 h-6 text-cyan-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white mb-1 text-sm">Education</h4>
+                    <p className="text-xs text-gray-400">Computer Science Major  @ Bunker Hill Community College</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-4 p-5 bg-white/5 rounded-xl border border-white/10 backdrop-blur-sm">
+                  <div className="p-3 bg-blue-400/10 rounded-lg">
+                    <Heart className="w-6 h-6 text-blue-400" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold text-white mb-1 text-sm">Interests</h4>
+                    <p className="text-xs text-gray-400">AI, Photography, Gaming</p>
+                  </div>
+                </div>
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex justify-center mt-2">
                 <a
-                  href="https://github.com/Khang2710/Transit-Boston"
-                  target="_blank"
-                  className="flex items-center gap-2 px-6 py-3 border border-white/10 text-white rounded-lg font-bold hover:bg-white/5 transition-all w-fit"
+                  href="/documents/Resume.pdf"
+                  download="Khang_Resume.pdf"
+                  className="w-fit inline-flex items-center gap-3 px-8 py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-full font-bold transition-all transform hover:-translate-y-1 shadow-xl"
                 >
-                  View Repository
+                  <Download className="w-5 h-5" />
+                  <span>Download Resume</span>
                 </a>
               </div>
             </div>
@@ -274,69 +171,156 @@ export default function App() {
         </div>
       </section>
 
+      {/* Projects Section */}
+      <section id="projects" className="px-6 py-32 bg-white/[0.02] scroll-mt-20">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+            <div>
+              <h2 className="text-4xl font-bold mb-4 tracking-tight">Featured Projects</h2>
+              <p className="text-gray-400 max-w-xl">
+                A selection of my recent work in web development, showcasing full-stack capabilities and design sensibilities.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-12">
+            {projects.map((project, index) => (
+              <Card key={index} className="bg-[#1a1a1a] border-white/10 hover:border-cyan-400/30 transition-all duration-500 group overflow-hidden">
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="relative h-64 md:h-full overflow-hidden">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors"></div>
+                    {project.badge && (
+                      <div className="absolute top-4 right-4 px-3 py-1 bg-yellow-500 text-black text-xs font-bold rounded shadow-lg">
+                        {project.badge}
+                      </div>
+                    )}
+                    {project.status && (
+                      <div className="absolute top-4 right-4 px-3 py-1 bg-white/10 backdrop-blur-md text-white text-[10px] font-bold rounded border border-white/20 uppercase tracking-widest">
+                        {project.status}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="p-8 flex flex-col justify-center">
+                    <div className="flex flex-wrap gap-2 mb-6 font-mono text-[10px]">
+                      {project.tech.map((t) => (
+                        <span key={t} className="px-3 py-1 bg-cyan-400/5 border border-cyan-400/20 text-cyan-400 rounded-md uppercase tracking-wider">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                    <CardTitle className="text-3xl font-bold mb-4 group-hover:text-cyan-400 transition-colors">{project.title}</CardTitle>
+                    <CardDescription className="text-gray-400 text-lg leading-relaxed mb-8">
+                      {project.description}
+                    </CardDescription>
+                    <div className="flex gap-4">
+                      <Button asChild className="bg-cyan-500 hover:bg-cyan-600 text-[#121212] font-bold rounded-lg px-6">
+                        <a href={project.link} target="_blank" rel="noopener noreferrer">
+                          View Project <ExternalLink className="w-4 h-4 ml-2" />
+                        </a>
+                      </Button>
+                    </div>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Experience Section */}
-      <section id="experience" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
-        <h2 className="text-4xl font-bold mb-12">Experience</h2>
+      <section id="experience" className="px-6 py-32 relative overflow-hidden scroll-mt-20">
+        {/* Background Effect for Experience (Dot Pattern) */}
+        <div className="absolute inset-0 pointer-events-none opacity-20"
+          style={{ backgroundImage: 'radial-gradient(circle, #333 1px, transparent 1px)', backgroundSize: '30px 30px' }}>
+        </div>
+        <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#121212] to-transparent"></div>
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-[#121212] to-transparent"></div>
 
-        <div className="relative">
-          <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#00F5FF]/30"></div>
+        <div className="max-w-4xl mx-auto relative z-10">
+          <h2 className="text-4xl font-bold mb-16 text-center tracking-tight">Experience</h2>
 
-          <div className="relative pl-8 pb-8">
-            <div className="absolute left-[-4px] top-2 w-3 h-3 rounded-full bg-[#00F5FF]"></div>
+          <div className="space-y-12">
+            <div className="relative pl-10 border-l border-white/10 pb-8">
+              <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.5)]"></div>
 
-            <div className="bg-white/5 rounded-lg p-6 border border-white/10">
-              <h3 className="text-xl font-bold mb-1">TASC Tutor</h3>
-              <p className="text-[#00F5FF] mb-4">Bunker Hill Community College</p>
+              <div className="bg-[#1a1a1a] rounded-2xl p-8 border border-white/10 backdrop-blur-md">
+                <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
+                  <div>
+                    <h3 className="text-2xl font-bold">TASC Tutor</h3>
+                    <p className="text-cyan-400 font-medium">Bunker Hill Community College</p>
+                  </div>
+                  <Badge variant="outline" className="w-fit text-gray-400 border-white/10">2024 - Present</Badge>
+                </div>
 
-              <ul className="space-y-2 text-gray-300 text-sm">
-                <li>• Provided one-on-one academic support to students in Computer Science and Mathematics</li>
-                <li>• Developed personalized learning strategies to improve student performance</li>
-                <li>• Assisted with programming assignments in Python, Java, and web technologies</li>
-                <li>• Created supplemental learning materials for complex topics</li>
-              </ul>
+                <ul className="space-y-3 text-gray-400">
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Provided one-on-one academic support to students in Computer Science and Mathematics.</li>
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Developed personalized learning strategies to improve student performance.</li>
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Assisted with programming assignments in Python, Java, and web technologies.</li>
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Created supplemental learning materials for complex topics.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Contact Section */}
-      <section id="contact" className="px-6 py-24 max-w-5xl mx-auto scroll-mt-20">
-        <h2 className="text-4xl font-bold mb-12 text-center">Contact Me</h2>
+      <section id="contact" className="px-6 py-40 relative overflow-hidden scroll-mt-20">
+        {/* Background Effect for Contact (Radial Glow) */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-500/10 rounded-full blur-[150px] pointer-events-none"></div>
 
-        <div className="text-center mb-8">
-          <p className="text-gray-400 mb-6">Feel free to reach out for collaborations or opportunities</p>
-          <a
-            href="mailto:contact@khangmanhho.dev"
-            className="inline-flex items-center gap-2 text-[#00F5FF] hover:underline text-lg"
-          >
-            <Mail className="w-5 h-5" />
-            manhkhang271005@gmail.com
-          </a>
+        <div className="max-w-3xl mx-auto text-center relative z-10">
+          <h2 className="text-5xl md:text-6xl font-bold mb-8 tracking-tight">Let's Connect</h2>
+          <p className="text-xl text-gray-400 mb-12 max-w-xl mx-auto leading-relaxed">
+            I'm currently looking for new opportunities and collaborations. Whether you have a question or just want to say hi, my inbox is always open!
+          </p>
+
+          <div className="flex flex-col items-center gap-8">
+            <a
+              href="mailto:khang@example.com"
+              className="group relative inline-flex items-center gap-4 text-3xl md:text-4xl font-bold text-white hover:text-cyan-400 transition-colors"
+            >
+              <div className="absolute -bottom-2 left-0 w-0 h-1 bg-cyan-400 transition-all duration-300 group-hover:w-full"></div>
+            </a>
+
+            <div className="flex justify-center gap-6">
+              {[
+                { icon: <Linkedin className="w-6 h-6" />, href: "#", label: "LinkedIn" },
+                { icon: <Github className="w-6 h-6" />, href: "#", label: "GitHub" },
+                { icon: <Mail className="w-6 h-6" />, href: "mailto:manhkhang271005@gmail.com", label: "Email" }
+              ].map((social, i) => (
+                <Button
+                  key={i}
+                  variant="ghost"
+                  size="icon"
+                  asChild
+                  className="w-14 h-14 rounded-full border border-white/10 bg-white/5 hover:bg-cyan-400 hover:text-[#121212] transition-all hover:-translate-y-1"
+                >
+                  <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
+                    {social.icon}
+                  </a>
+                </Button>
+              ))}
+            </div>
+          </div>
         </div>
-
-        <div className="flex justify-center gap-6">
-          <a
-            href="www.linkedin.com/in/dustin-ho-529b17345"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 bg-white/5 rounded-lg border border-white/10 hover:border-[#00F5FF] transition-colors"
-          >
-            <Linkedin className="w-6 h-6 text-[#00F5FF]" />
-          </a>
-          <a
-            href="https://github.com/Khang2710"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-3 bg-white/5 rounded-lg border border-white/10 hover:border-[#00F5FF] transition-colors"
-          >
-            <Github className="w-6 h-6 text-[#00F5FF]" />
-          </a>
-        </div>
-
-        <p className="text-center text-gray-500 text-sm mt-12 font-['JetBrains_Mono']">
-          © 2026 Khang Manh Ho
-        </p>
       </section>
+
+      {/* Footer */}
+      <footer className="px-6 py-12 border-t border-white/5 text-center">
+        <p className="text-gray-500 text-sm font-['JetBrains_Mono'] mb-4">
+          Built with React & Tailwind CSS
+        </p>
+        <p className="text-gray-600 text-[10px] uppercase tracking-[0.2em]">
+          © 2026 Khang Manh Ho. All Rights Reserved.
+        </p>
+      </footer>
     </div>
   );
 }
