@@ -210,9 +210,6 @@ export default function HomePage() {
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
             <div>
               <h2 className="text-4xl font-bold mb-4 tracking-tight">Featured Projects</h2>
-              <p className="text-gray-400 max-w-xl">
-                A selection of my recent work in web development, showcasing full-stack capabilities and design sensibilities.
-              </p>
             </div>
           </div>
 
@@ -287,7 +284,7 @@ export default function HomePage() {
                     <h3 className="text-2xl font-bold">TASC Tutor</h3>
                     <p className="text-cyan-400 font-medium">Bunker Hill Community College</p>
                   </div>
-                  <Badge variant="outline" className="w-fit text-gray-400 border-white/10">2024 - Present</Badge>
+                  <Badge variant="outline" className="w-fit text-gray-400 border-white/10">2025 - Present</Badge>
                 </div>
 
                 <ul className="space-y-3 text-gray-400">
@@ -297,6 +294,30 @@ export default function HomePage() {
                   <li className="flex gap-3"><span className="text-cyan-400">•</span> Created supplemental learning materials for complex topics.</li>
                 </ul>
               </div>
+            </div>
+            <div className="space-y-12">
+            <div className="relative pl-10 border-l border-white/10 pb-8">
+              <div className="absolute left-[-9px] top-0 w-4 h-4 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.5)]"></div>
+
+              <div className="bg-[#1a1a1a] rounded-2xl p-8 border border-white/10 backdrop-blur-md">
+                <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-2">
+                  <div>
+                    <h3 className="text-2xl font-bold">Volunteer</h3>
+                    <p className="text-cyan-400 font-medium">AANAPISI, Bunker Hill Community College</p>
+                  </div>
+                  <Badge variant="outline" className="w-fit text-gray-400 border-white/10">September 2024 – May 2025</Badge>
+                </div>
+
+                <ul className="space-y-3 text-gray-400">
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Orchestrated event logistics and operations, managing vendor coordination, facility setup, and food distribution to ensure
+seamless execution for campus programs.</li>
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Facilitated student engagement and retention at Bunker Hill Community College by serving as a primary resource for campus
+navigation, activity guidance, and peer mentorship.</li>
+                  <li className="flex gap-3"><span className="text-cyan-400">•</span> Enhanced program quality and efficiency by managing backend office workflows and synthesizing participant feedback to
+drive future operational improvements.</li>
+                </ul>
+              </div>
+            </div>
             </div>
           </div>
         </div>
@@ -367,7 +388,7 @@ export default function HomePage() {
                   <h4 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-500">Social Profiles</h4>
                   <div className="flex gap-4">
                     {[
-                      { icon: <Linkedin className="w-5 h-5" />, href: "www.linkedin.com/in/dustin-ho-529b17345", label: "LinkedIn" },
+                      { icon: <Linkedin className="w-5 h-5" />, href: "https://www.linkedin.com/in/dustin-ho-529b17345", label: "LinkedIn" },
                       { icon: <Github className="w-5 h-5" />, href: "https://github.com/Khang2710", label: "GitHub" },
                       { icon: <Mail className="w-5 h-5" />, href: "mailto:manhkhang271005@gmail.com", label: "Email" }
                     ].map((social, i) => (

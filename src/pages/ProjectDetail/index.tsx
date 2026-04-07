@@ -44,12 +44,12 @@ export default function ProjectDetailPage() {
           className="text-center space-y-6"
         >
           <h1 className="text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-600">404</h1>
-          <p className="text-xl text-gray-400">Oops! Dự án không tồn tại.</p>
+          <p className="text-xl text-gray-400">Oops! Your requested page was not found.</p>
           <Button 
             onClick={() => navigate('/')}
             className="bg-purple-600 hover:bg-purple-700 text-white rounded-full px-8"
           >
-            <Home className="w-4 h-4 mr-2" /> Quay lại trang chủ
+            <Home className="w-4 h-4 mr-2" /> Back to Home
           </Button>
         </motion.div>
       </div>
