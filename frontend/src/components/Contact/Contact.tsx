@@ -1,15 +1,33 @@
 import React, { useState } from 'react';
-import { Mail, Send, MapPin } from 'lucide-react';
+import { Mail, Send, MapPin, Check, Copy } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './Contact.css';
 
 const Contact: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const email = 'manhkhang271005@gmail.com';
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
     setTimeout(() => setSubmitted(false), 5000);
+  };
+
+  const handleCopyEmail = (e: React.MouseEvent) => {
+    e.preventDefault();
+    navigator.clipboard.writeText(email);
+    setCopiedEmail(true);
+    setTimeout(() => setCopiedEmail(false), 3000);
+  };
+
+  const handleFocusForm = (e: React.MouseEvent) => {
+    e.preventDefault();
+    const nameInput = document.getElementById('name');
+    if (nameInput) {
+      nameInput.focus({ preventScroll: false });
+      nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   };
 
   return (
@@ -69,17 +87,36 @@ const Contact: React.FC = () => {
                 <a href="https://github.com/Khang2710" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <GithubIcon size={20} />
                 </a>
-                <a href="mailto:manhkhang271005@gmail.com" aria-label="Email">
+                <button 
+                  onClick={handleFocusForm} 
+                  className="social-icon-btn" 
+                  aria-label="Focus Contact Form"
+                  title="Click to write a message"
+                >
                   <Mail size={20} />
-                </a>
+                </button>
               </div>
             </div>
 
             <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>
               <span className="section-subtitle" style={{ fontSize: '0.75rem' }}>EMAIL ME</span>
-              <a href="mailto:manhkhang271005@gmail.com" style={{ display: 'block', fontSize: '1.1rem', fontWeight: 'bold', marginTop: '0.25rem' }}>
-                manhkhang271005@gmail.com
-              </a>
+              <div>
+                <button 
+                  onClick={handleCopyEmail} 
+                  className="email-copy-btn" 
+                  title="Click to copy email address"
+                >
+                  {copiedEmail ? (
+                    <span style={{ color: '#10b981', display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <Check size={16} /> Email Copied!
+                    </span>
+                  ) : (
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                      {email} <Copy size={14} style={{ opacity: 0.7 }} />
+                    </span>
+                  )}
+                </button>
+              </div>
             </div>
 
             <div style={{ paddingTop: '1rem', borderTop: '1px solid var(--border-color)' }}>

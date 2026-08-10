@@ -110,6 +110,51 @@
   justify-content: center;
 }
 
+.email-copy-btn {
+  background: transparent;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  color: var(--primary-color);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius-md);
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.email-copy-btn:hover {
+  background: rgba(56, 189, 248, 0.1);
+  border-color: var(--primary-color);
+  color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.social-icon-btn {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-dim);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 0;
+}
+
+.social-icon-btn:hover {
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  background: rgba(56, 189, 248, 0.1);
+  transform: translateY(-2px);
+}
+
 @media (max-width: 968px) {
   .contact-content {
     grid-template-columns: 1fr;
