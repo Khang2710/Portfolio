@@ -1,27 +1,39 @@
-# Dependencies
-node_modules/
-/.pnp
-.pnp.js
+# Dependencies & Package Managers
+node_modules
+.pnpm-store
 
-# Testing
-/coverage
-
-# Production
-/dist
-/build
-
-# Private/Secrets (QUAN TRỌNG)
+# Environment variables & Secrets (Bảo mật API Keys, Mật khẩu, Tokens)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
+*.local
 
-# OS Metadata
+# Build output
+dist
+dist-ssr
+build
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & System junk
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
 .DS_Store
 Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
 
-# Personal documents (Ví dụ)
-public/documents/Resume.pdf
-public/images
-
+# Temporary files
+.agents
+skills-lock.json
