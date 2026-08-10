@@ -63,7 +63,7 @@ const Contact: React.FC = () => {
             <div>
               <span className="section-subtitle" style={{ fontSize: '0.75rem', marginBottom: '1rem' }}>SOCIAL PROFILES</span>
               <div className="social-links" style={{ justifyContent: 'center', gap: '1rem', marginTop: '0.5rem' }}>
-                <a href="https://www.linkedin.com/in/dustin-ho-529b17345" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/in/khang-ho-529b17345" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                   <LinkedinIcon size={20} />
                 </a>
                 <a href="https://github.com/Khang2710" target="_blank" rel="noopener noreferrer" aria-label="GitHub">

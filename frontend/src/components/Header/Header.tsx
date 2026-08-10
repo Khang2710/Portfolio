@@ -40,10 +40,10 @@ const Header: React.FC = () => {
             <a href="https://github.com/Khang2710" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GithubIcon size={18} />
             </a>
-            <a href="https://www.linkedin.com/in/dustin-ho-529b17345" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/khang-ho-529b17345" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedinIcon size={18} />
             </a>
-            <a href="mailto:manhkhang271005@gmail.com" aria-label="Email">
+            <a href="#contact" aria-label="Contact Section">
               <Mail size={18} />
             </a>
           </div>
