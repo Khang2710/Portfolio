@@ -21,6 +21,20 @@ const Projects: React.FC = () => {
       category: 'all',
     },
     {
+      id: 'tracking-spending',
+      title: 'Tracking Spending (Wealthy)',
+      desc: 'A modern financial management web app featuring AI-powered Receipt OCR for smart bill splitting, debt distribution, and personal expense analytics.',
+      highlights: [
+        'Smart AI Receipt OCR via OpenAI Vision API',
+        'Advanced bill splitting, multi-currency support & analytics dashboard'
+      ],
+      tech: ['React', 'TypeScript', 'Tailwind', 'Spring Boot', 'PostgreSQL', 'OpenAI API'],
+      github: 'https://github.com/Khang2710/Tracking-Spending',
+      demo: 'https://github.com/Khang2710/Tracking-Spending',
+      image: 'https://github.com/user-attachments/assets/bec49653-ef1e-4a29-8051-fe66450ca645',
+      category: 'fullstack',
+    },
+    {
       id: 'transit-boston',
       title: 'Transit Boston',
       desc: 'A smart urban mobility tool focusing on public transit optimization. Providing real-time tracking and route suggestions to improve daily commuting efficiency in busy city environments.',
