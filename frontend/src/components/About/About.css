@@ -2,99 +2,107 @@
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 3.5rem;
-  align-items: start;
+  align-items: center;
 }
 
-.about-bio {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
+.about-photo-wrapper {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-hover);
+  box-shadow: 0 0 30px rgba(56, 189, 248, 0.15);
+  transition: all 0.4s ease;
 }
 
-.about-bio p {
-  color: var(--text-dim);
-  font-size: 1.05rem;
-  line-height: 1.8;
+.about-photo-wrapper:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 45px rgba(56, 189, 248, 0.25);
+  border-color: var(--primary-color);
 }
 
-.highlight-box {
-  padding: 1.5rem;
-  border-left: 3px solid var(--primary-color);
-  background: rgba(56, 189, 248, 0.03);
-  margin-top: 0.5rem;
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+.about-photo-wrapper img {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  display: block;
 }
 
-.highlight-box p {
-  color: var(--text-main);
-  font-weight: 500;
-  margin: 0;
-}
-
-.skills-categories {
+.about-info-col {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
 }
 
-.skill-category-card {
-  padding: 1.75rem;
-  transition: all 0.3s ease;
+.about-info-col h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
 }
 
-.skill-category-card:hover {
+.about-bio-text {
+  color: var(--text-dim);
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.about-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-top: 0.5rem;
+}
+
+.about-info-card {
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  transition: all 0.25s ease;
+}
+
+.about-info-card:hover {
   border-color: var(--border-hover);
   transform: translateY(-3px);
 }
 
-.category-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 1.25rem;
-}
-
-.category-header h3 {
-  font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.category-desc {
-  font-size: 0.85rem;
-  color: var(--text-muted);
-}
-
-.skill-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-}
-
-.skill-tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.9rem;
+.card-icon-box {
+  width: 42px;
+  height: 42px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid var(--border-color);
-  font-size: 0.9rem;
-  color: var(--text-main);
-  font-weight: 500;
-  transition: all 0.2s ease;
+  background: rgba(56, 189, 248, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-color);
+  flex-shrink: 0;
 }
 
-.skill-tag-pill:hover {
-  background: var(--primary-glow);
-  border-color: var(--border-hover);
-  color: var(--primary-color);
+.card-meta h4 {
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+  color: var(--text-main);
+}
+
+.card-meta p {
+  font-size: 0.875rem;
+  color: var(--text-dim);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.about-cv-btn {
+  align-self: flex-start;
+  margin-top: 0.5rem;
 }
 
 @media (max-width: 968px) {
   .about-grid {
     grid-template-columns: 1fr;
     gap: 2.5rem;
+  }
+  .about-photo-wrapper img {
+    height: 340px;
+  }
+  .about-cards-row {
+    grid-template-columns: 1fr;
   }
 }

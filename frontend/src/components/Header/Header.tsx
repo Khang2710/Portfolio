@@ -8,12 +8,10 @@ const Header: React.FC = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navLinks: NavLink[] = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
+    { name: 'ABOUT', href: '#about' },
+    { name: 'PROJECTS', href: '#projects' },
+    { name: 'EXPERIENCE', href: '#experience' },
+    { name: 'CONTACT', href: '#contact' },
   ];
 
   return (
@@ -21,9 +19,9 @@ const Header: React.FC = () => {
       <div className="container header-content">
         <div className="logo">
           <a href="#home">
-            <span>Portfolio</span>
+            <span>KHANG<span className="highlight">.DEV</span></span>
             <span className="logo-badge">
-              <span className="status-dot"></span> Available
+              <span className="status-dot"></span> Available for new opportunities
             </span>
           </a>
         </div>
@@ -45,7 +43,7 @@ const Header: React.FC = () => {
             <a href="https://github.com/Khang2710" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
               <GithubIcon size={18} />
             </a>
-            <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a href="https://www.linkedin.com/in/dustin-ho-529b17345" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
               <LinkedinIcon size={18} />
             </a>
             <a href="mailto:manhkhang271005@gmail.com" aria-label="Email">
@@ -53,7 +51,7 @@ const Header: React.FC = () => {
             </a>
           </div>
 
-          <a href="#contact" className="btn btn-primary btn-sm">
+          <a href="/documents/Resume.pdf" download="Khang_Ho_Resume.pdf" className="btn btn-primary btn-sm">
             <FileDown size={16} /> Resume
           </a>
 

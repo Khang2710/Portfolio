@@ -1,27 +1,39 @@
 import React from 'react';
-import { Calendar, Briefcase, GraduationCap } from 'lucide-react';
-import { TimelineItem } from '../../types';
+import { Calendar } from 'lucide-react';
 import './Timeline.css';
 
+interface ExperienceItem {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  bullets: string[];
+}
+
 const Timeline: React.FC = () => {
-  const timelineItems: TimelineItem[] = [
+  const experiences: ExperienceItem[] = [
     {
       id: '1',
+      role: 'TASC Tutor',
+      organization: 'Bunker Hill Community College',
       period: '2024 - Present',
-      role: 'Full-Stack Developer (Projects & Open Source)',
-      organization: 'Self-directed & Team Projects',
-      desc: 'Architected and built full-stack web applications using React, TypeScript, Node.js, and PostgreSQL. Focused on modern responsive layouts, clean code practices, and bundle optimization.',
-      skills: ['React', 'TypeScript', 'Node.js', 'Vite', 'PostgreSQL'],
-      type: 'work',
+      bullets: [
+        'Provided one-on-one academic support to students in Computer Science and Mathematics.',
+        'Developed personalized learning strategies to improve student performance.',
+        'Assisted with programming assignments in Python, Java, and web technologies.',
+        'Created supplemental learning materials for complex topics.',
+      ],
     },
     {
       id: '2',
-      period: '2022 - 2024',
-      role: 'Software Engineering / Computer Science Student',
-      organization: 'University Studies & Practical Labs',
-      desc: 'Mastered core computer science fundamentals, data structures & algorithms, web technologies, and relational database management systems.',
-      skills: ['Data Structures', 'Algorithms', 'Web Architecture', 'Git'],
-      type: 'education',
+      role: 'Volunteer',
+      organization: 'AANAPISI, Bunker Hill Community College',
+      period: 'September 2024 – May 2025',
+      bullets: [
+        'Orchestrated event logistics and operations, managing vendor coordination, facility setup, and food distribution to ensure seamless execution for campus programs.',
+        'Facilitated student engagement and retention at Bunker Hill Community College by serving as a primary resource for campus navigation, activity guidance, and peer mentorship.',
+        'Enhanced program quality and efficiency by managing backend office workflows and synthesizing participant feedback to drive future operational improvements.',
+      ],
     },
   ];
 
@@ -29,41 +41,33 @@ const Timeline: React.FC = () => {
     <section id="experience" className="timeline-section">
       <div className="container">
         <div className="section-header">
-          <span className="section-subtitle">Career Journey</span>
-          <h2 className="section-title">Experience & Education</h2>
-          <p className="section-desc">
-            My academic foundation and practical software engineering project milestones.
-          </p>
+          <h2 className="section-title">Experience</h2>
         </div>
 
         <div className="timeline-container">
           <div className="timeline-line"></div>
-          {timelineItems.map((item) => (
+          {experiences.map((item) => (
             <div key={item.id} className="timeline-item">
               <div className="timeline-dot"></div>
               <div className="timeline-card glass">
                 <div className="timeline-header">
+                  <div>
+                    <h3 className="timeline-role">{item.role}</h3>
+                    <div className="timeline-org highlight">{item.organization}</div>
+                  </div>
                   <span className="timeline-period">
                     <Calendar size={14} /> {item.period}
                   </span>
-                  <span className="badge">
-                    {item.type === 'work' ? <Briefcase size={12} /> : <GraduationCap size={12} />}
-                    {item.type === 'work' ? 'Work / Projects' : 'Education'}
-                  </span>
                 </div>
-                <h3 className="timeline-role">{item.role}</h3>
-                <div className="timeline-org">{item.organization}</div>
-                <p className="timeline-desc">{item.desc}</p>
 
-                {item.skills && (
-                  <div className="timeline-skills">
-                    {item.skills.map((skill) => (
-                      <span key={skill} className="timeline-tag">
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
-                )}
+                <ul className="project-highlights" style={{ marginTop: '0.75rem' }}>
+                  {item.bullets.map((bullet, idx) => (
+                    <li key={idx} style={{ color: 'var(--text-dim)', fontSize: '0.95rem', lineHeight: '1.6', marginBottom: '0.4rem' }}>
+                      <span className="highlight" style={{ marginRight: '0.5rem' }}>•</span>
+                      {bullet}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           ))}

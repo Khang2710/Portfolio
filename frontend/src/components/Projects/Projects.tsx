@@ -1,117 +1,80 @@
-import React, { useState } from 'react';
-import { ExternalLink, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 import { Project } from '../../types';
 import './Projects.css';
 
 const Projects: React.FC = () => {
-  const [activeFilter, setActiveFilter] = useState<'all' | 'react' | 'fullstack' | 'node'>('all');
-
   const projects: Project[] = [
     {
-      id: '1',
-      title: 'E-Commerce Platform & Admin Dashboard',
-      desc: 'Full-featured online store with payment gateway, real-time inventory tracking, and dynamic admin panel.',
+      id: 'meme-cat',
+      title: 'Meme Cat (Mcat)',
+      desc: 'An AI-powered meme generator using advanced language models to create hilarious, context-aware cat memes.',
       highlights: [
-        'Integrated Stripe payments & webhook validation',
-        'Optimized page load speed under 1.2s',
+        'AI-driven meme generation with Google Gemini API',
+        'Context-aware humor engine & 1-click sharing'
       ],
-      tech: ['React 18', 'TypeScript', 'Node.js', 'Stripe'],
-      github: 'https://github.com/Khang2710',
-      demo: 'https://example.com',
-      image: 'https://images.unsplash.com/photo-1557821552-17105176677c?auto=format&fit=crop&q=80&w=1000',
+      tech: ['HTML', 'CSS', 'JavaScript', 'Google Gemini API'],
+      github: 'https://github.com/aditi-dheer/FurRealFunny',
+      demo: 'https://www.furrealfunny.co/',
+      image: 'https://images.unsplash.com/photo-1709547228697-fa1f424a3f39?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxmdW5ueSUyMGNhdCUyMGNvbXB1dGVyJTIwY29kaW5nfGVufDF8fHx8MTc3NTQ4NTc0NXww&ixlib=rb-4.1.0&q=80&w=1080',
+      category: 'all',
+    },
+    {
+      id: 'transit-boston',
+      title: 'Transit Boston',
+      desc: 'A smart urban mobility tool focusing on public transit optimization. Providing real-time tracking and route suggestions to improve daily commuting efficiency in busy city environments.',
+      highlights: [
+        'Real-time vehicle tracking & route optimization',
+        'Interactive transit maps & multi-modal routing'
+      ],
+      tech: ['React', 'Node.js', 'Maps API', 'Tailwind', 'Spring Boot'],
+      github: 'https://github.com/Khang2710/Transit-Boston',
+      demo: 'https://github.com/Khang2710/Transit-Boston',
+      image: '/images/TransitBoston.png',
       category: 'fullstack',
     },
     {
-      id: '2',
-      title: 'Real-Time Collaborative Task Workspace',
-      desc: 'Kanban-style project workspace with live updates, team chat, and activity tracking.',
+      id: 'photo-booth',
+      title: 'Photo Booth',
+      desc: 'An interactive, privacy-focused web application that replicates the classic photobooth experience directly in the browser. Built purely with JavaScript and HTML5 Canvas.',
       highlights: [
-        'Implemented WebSockets for sub-second updates',
-        'State management with custom React hooks',
+        'Real-time camera streaming & automatic photo capture',
+        '100% Client-side processing (Privacy first)'
       ],
-      tech: ['React', 'TypeScript', 'Firebase', 'Tailwind'],
-      github: 'https://github.com/Khang2710',
-      demo: 'https://example.com',
-      image: 'https://images.unsplash.com/photo-1540350394557-8d14678e7f91?auto=format&fit=crop&q=80&w=1000',
+      tech: ['HTML', 'CSS', 'JavaScript'],
+      github: 'https://github.com/Khang2710/Photo-Booth',
+      demo: 'https://github.com/Khang2710/Photo-Booth',
+      image: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&q=80&w=1000',
       category: 'react',
     },
-    {
-      id: '3',
-      title: 'AI Portfolio Builder & Resume Assistant',
-      desc: 'An AI-powered tool that helps software developers generate customized portfolio specs and resume summaries.',
-      highlights: [
-        'Leveraged Generative AI APIs for structured outputs',
-        'Built with responsive server-rendered components',
-      ],
-      tech: ['Next.js', 'React', 'Node.js', 'OpenAI API'],
-      github: 'https://github.com/Khang2710',
-      demo: 'https://example.com',
-      image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1000',
-      category: 'node',
-    },
   ];
-
-  const filteredProjects = activeFilter === 'all' 
-    ? projects 
-    : projects.filter(p => p.category === activeFilter);
 
   return (
     <section id="projects" className="projects">
       <div className="container">
         <div className="section-header">
-          <span className="section-subtitle">Portfolio & Works</span>
-          <h2 className="section-title">Featured Engineering Projects</h2>
-          <p className="section-desc">
-            A curated selection of full-stack software projects demonstrating clean architecture, performance, and problem-solving.
-          </p>
-        </div>
-
-        <div className="projects-filter-bar">
-          <button 
-            className={`filter-btn ${activeFilter === 'all' ? 'active' : ''}`}
-            onClick={() => setActiveFilter('all')}
-          >
-            All Projects
-          </button>
-          <button 
-            className={`filter-btn ${activeFilter === 'fullstack' ? 'active' : ''}`}
-            onClick={() => setActiveFilter('fullstack')}
-          >
-            Full-Stack
-          </button>
-          <button 
-            className={`filter-btn ${activeFilter === 'react' ? 'active' : ''}`}
-            onClick={() => setActiveFilter('react')}
-          >
-            React / TS
-          </button>
-          <button 
-            className={`filter-btn ${activeFilter === 'node' ? 'active' : ''}`}
-            onClick={() => setActiveFilter('node')}
-          >
-            Node.js / AI
-          </button>
+          <span className="section-subtitle">Portfolio & Showcase</span>
+          <h2 className="section-title">Featured Projects</h2>
         </div>
 
         <div className="projects-grid">
-          {filteredProjects.map((project) => (
+          {projects.map((project) => (
             <div key={project.id} className="project-card glass">
               <div className="project-image-wrapper">
                 <img src={project.image} alt={project.title} loading="lazy" />
-                <span className="badge project-badge">{project.category.toUpperCase()}</span>
+                {project.id === 'meme-cat' && (
+                  <span className="badge project-badge" style={{ background: '#f59e0b', color: '#000', fontWeight: 'bold' }}>
+                    🏆 SharkHack 2025 Winner
+                  </span>
+                )}
+                {project.id !== 'meme-cat' && (
+                  <span className="badge project-badge">IN PROGRESS</span>
+                )}
               </div>
               <div className="project-info">
                 <h3>{project.title}</h3>
                 <p>{project.desc}</p>
-
-                <ul className="project-highlights">
-                  {project.highlights.map((h, i) => (
-                    <li key={i}>
-                      <CheckCircle2 size={14} className="highlight" /> {h}
-                    </li>
-                  ))}
-                </ul>
 
                 <div className="project-tech">
                   {project.tech.map((tech) => (
@@ -120,12 +83,16 @@ const Projects: React.FC = () => {
                 </div>
 
                 <div className="project-links">
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link-btn">
-                    <GithubIcon size={16} /> Code Repository
-                  </a>
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link-btn">
-                    <ExternalLink size={16} /> Live Demo
-                  </a>
+                  {project.github && (
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-link-btn">
+                      <GithubIcon size={16} /> Code
+                    </a>
+                  )}
+                  {project.demo && project.demo !== '#' && (
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-link-btn">
+                      <ExternalLink size={16} /> View Details
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
