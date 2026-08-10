@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Layout, Hero, About, Timeline, Projects, ProjectDetail, Contact } from './components';
 import { projectsData } from './data/projectsData';
 import './styles/App.css';
