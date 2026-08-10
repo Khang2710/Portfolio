@@ -1,0 +1,39 @@
+# Dependencies & Package Managers
+node_modules
+.pnpm-store
+
+# Environment variables & Secrets (Bảo mật API Keys, Mật khẩu, Tokens)
+.env
+.env.*
+!.env.example
+*.local
+
+# Build output
+dist
+dist-ssr
+build
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor & System junk
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Temporary files
+.agents
+skills-lock.json
