@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Layout, Hero, About, Timeline, Projects, ProjectDetail, Contact } from './components';
-import { projectsData } from './data/projectsData';
+import { projectsData } from './components/data/projectsData';
 import './styles/App.css';
 
 function App() {
@@ -20,7 +20,7 @@ function App() {
         if (projectsData.some((p) => p.id === id)) {
           foundId = id;
         }
-      } 
+      }
       // Check hash #projects/:id
       else if (hash.startsWith('#projects/')) {
         const id = hash.replace('#projects/', '');
@@ -65,9 +65,9 @@ function App() {
     <Layout>
       <div className="fade-in">
         {selectedProject ? (
-          <ProjectDetail 
-            project={selectedProject} 
-            onBack={handleBackToProjects} 
+          <ProjectDetail
+            project={selectedProject}
+            onBack={handleBackToProjects}
           />
         ) : (
           <>

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Project } from '../../types';
-import { projectsData } from '../../data/projectsData';
+import { projectsData } from '../data/projectsData';
 import './Projects.css';
 
 interface ProjectsProps {
@@ -20,7 +20,7 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
         <div className="projects-grid">
           {projectsData.map((project: Project) => (
             <div key={project.id} className="project-card-horizontal">
-              
+
               {/* Left Side: Image */}
               <div className="project-image-left">
                 <img src={project.image} alt={project.title} loading="lazy" />
@@ -30,14 +30,14 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                   </span>
                 ) : (
                   <span className="badge project-badge-top" style={{ background: 'rgba(15, 23, 42, 0.85)', color: 'var(--text-main)', border: '1px solid var(--border-color)' }}>
-                    IN PROGRESS
+                    DEPLOYED
                   </span>
                 )}
               </div>
 
               {/* Right Side: Information */}
               <div className="project-info-right">
-                
+
                 {/* Tech Pills */}
                 <div className="project-tech-header">
                   {project.tech.map((t) => (
@@ -52,8 +52,8 @@ const Projects: React.FC<ProjectsProps> = ({ onSelectProject }) => {
                 <p className="project-desc-text">{project.desc}</p>
 
                 {/* View Details Button */}
-                <button 
-                  onClick={() => onSelectProject(project.id)} 
+                <button
+                  onClick={() => onSelectProject(project.id)}
                   className="view-details-btn"
                 >
                   View Details <ExternalLink size={16} />
