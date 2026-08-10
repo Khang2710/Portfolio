@@ -21,11 +21,15 @@ export interface Project {
   id: string;
   title: string;
   desc: string;
+  fullDescription?: string;
   highlights: string[];
   tech: string[];
+  techCount?: number;
+  featureCount?: number;
   github: string;
   demo: string;
   image: string;
+  badge?: string;
   category: 'all' | 'react' | 'fullstack' | 'node';
 }
 
