@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, Send, MapPin, Check, Copy } from 'lucide-react';
+import { Mail, Send, MapPin, Check } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../common/Icons';
 import './Contact.css';
 
@@ -111,8 +111,8 @@ const Contact: React.FC = () => {
                       <Check size={16} /> Email Copied!
                     </span>
                   ) : (
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
-                      {email} <Copy size={14} style={{ opacity: 0.7 }} />
+                    <span>
+                      {email}
                     </span>
                   )}
                 </button>
