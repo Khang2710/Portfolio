@@ -20,9 +20,6 @@ const Header: React.FC = () => {
         <div className="logo">
           <a href="#home">
             <span>KHANG<span className="highlight">.DEV</span></span>
-            <span className="logo-badge">
-              <span className="status-dot"></span> Available for new opportunities
-            </span>
           </a>
         </div>
 
